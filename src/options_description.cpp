@@ -78,7 +78,7 @@ namespace boost { namespace program_options {
                               bool short_ignore_case) const
     {
         match_result result = no_match;        
-        std::string local_option = (long_ignore_case ? tolower_(option) : option);
+        std::string local_option_for_long = (long_ignore_case ? tolower_(option) : option);
         
         for(std::vector<std::string>::const_iterator it(m_long_names.begin()); it != m_long_names.end(); it++)
         {
@@ -91,19 +91,19 @@ namespace boost { namespace program_options {
                 {
                     // The name ends with '*'. Any specified name with the given
                     // prefix is OK.
-                    if (local_option.find(local_long_name.substr(0, local_long_name.length()-1))
+                    if (local_option_for_long.find(local_long_name.substr(0, local_long_name.length()-1))
                         == 0)
                         result = approximate_match;
                 }
 
-                if (local_long_name == local_option)
+                if (local_long_name == local_option_for_long)
                 {
                     result = full_match;
                     break;
                 }
                 else if (approx)
                 {
-                    if (local_long_name.find(local_option) == 0)
+                    if (local_long_name.find(local_option_for_long) == 0)
                     {
                         result = approximate_match;
                     }
@@ -114,9 +114,10 @@ namespace boost { namespace program_options {
 
         if (result != full_match)
         {
+            std::string local_option_for_short(short_ignore_case ? tolower_(option) : option);
             std::string local_short_name(short_ignore_case ? tolower_(m_short_name) : m_short_name);
 
-            if (local_short_name == local_option)
+            if (local_short_name == local_option_for_short)
             {
                 result = full_match;
             }
