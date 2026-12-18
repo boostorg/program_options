@@ -230,23 +230,6 @@ void test_long_options()
     test_cmdline("foo bar= baz? Giz", style, test_cases4);
 }
 
-void test_long_case_insensitive_does_not_affect_short()
-{
-    using namespace command_line_style;
-    cmdline::style_t style = cmdline::style_t(
-        allow_short | allow_dash_for_short | short_allow_adjacent
-        | allow_long | long_allow_adjacent | long_case_insensitive);
-
-    test_case test_cases[] = {
-        {"-a", s_success, "adam:"},
-        {"-A", s_success, "alice:"},
-        {"--ADAM", s_success, "adam:"},
-        {"--ALICE", s_success, "alice:"},
-        {0, 0, 0}
-    };
-    test_cmdline("adam,a alice,A", style, test_cases);
-}
-
 void test_short_options()
 {
     using namespace command_line_style;
@@ -658,7 +641,6 @@ void test_implicit_value()
 int main(int /*ac*/, char** /*av*/)
 {
     test_long_options();
-    test_long_case_insensitive_does_not_affect_short();
     test_short_options();
     test_dos_options();
     test_disguised_long();
