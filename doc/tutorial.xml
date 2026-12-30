@@ -279,7 +279,11 @@ hidden.add_options()
 </programlisting>
       Note the call to the <code>composing</code> method in the declaration of the
       "include-path" option. It tells the library that values from different sources
-      should be composed together, as we'll see shortly.
+      should be composed together, as we'll see shortly. This is about separate
+      calls to &store;, not repeated occurrences within a single call. For example,
+      a vector-valued option can accumulate two occurrences on the same command
+      line even without <code>composing()</code>; without it, once an explicit value
+      has been stored, later &store; calls ignore further values for that option.
     </para>
 
     <para>    
@@ -303,7 +307,7 @@ visible.add(generic).add(config);
       happens if the same value is specified both on the command line and in
       config file? Usually, the value stored first is preferred. This is what
       happens for the "--optimization" option. For "composing" options, like
-      "include-file", the values are merged.
+      "include-path", the values are merged.
     </para>
 
     <para>Here's an example session:
