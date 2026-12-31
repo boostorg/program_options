@@ -304,11 +304,14 @@ desc.add_options()
         ->composing()->notifier(&amp;your_function), "email")
     ;
 </programlisting>
-        These declarations specify that default value of the first option is 10,
-        that the second option can appear several times and all instances should
-        be merged, and that after parsing is done, the library will  call
-        function <code>&amp;your_function</code>, passing the value of the
-        "email" option as argument.
+        These declarations give the first option a default value of 10.
+        The second option stores a <code>vector&lt;string&gt;</code>, which
+        collects values from repeated occurrences within one source.
+        Calling <code>composing()</code> additionally combines values from
+        different sources. Without it, the first source that explicitly
+        supplies the option determines its value. After all sources have
+        been stored, <code>notify</code> calls <code>your_function</code>,
+        passing the resulting value of the "email" option as its argument.
       </para>
     </section>
 
@@ -461,10 +464,12 @@ notify(vm);
       functions and stores the values into regular variables, if needed.
     </para>
 
-    <para>The priority is handled in a simple way: the <code>store</code>
-      function will not change the value of an option if it's already
-      assigned. In this case, if the command line specifies the value for an
-      option, any value in the config file is ignored.
+    <para>For options without <code>composing()</code>, the first source
+      that explicitly supplies the option determines its value. In this
+      example, if the command line specifies the value for an option, any
+      value in the config file is ignored. For composing options, values
+      from both sources are combined. Default values are replaced when an
+      explicit value is supplied.
     </para>
 
     <warning>

@@ -32,16 +32,22 @@ namespace boost { namespace program_options {
     // forward declaration
 
     /** Stores in 'm' all options that are defined in 'options'.
-        If 'm' already has a non-defaulted value of an option, that value
-        is not changed, even if 'options' specify some value.
+        If 'm' already has a non-defaulted value of a non-composing option
+        stored by an earlier call to 'store', that value is not changed.
+        Values of composing options are combined across calls to 'store'
+        using the option's value semantics. Defaulted values are replaced
+        by explicit values.
     */
     BOOST_PROGRAM_OPTIONS_DECL
     void store(const basic_parsed_options<char>& options, variables_map& m,
                     bool utf8 = false);
 
     /** Stores in 'm' all options that are defined in 'options'.
-        If 'm' already has a non-defaulted value of an option, that value
-        is not changed, even if 'options' specify some value.
+        If 'm' already has a non-defaulted value of a non-composing option
+        stored by an earlier call to 'store', that value is not changed.
+        Values of composing options are combined across calls to 'store'
+        using the option's value semantics. Defaulted values are replaced
+        by explicit values.
         This is wide character variant.
     */
     BOOST_PROGRAM_OPTIONS_DECL
