@@ -39,8 +39,8 @@ namespace boost { namespace program_options {
         virtual unsigned max_tokens() const = 0;
 
         /** Returns true if values from different sources should be composed.
-            Otherwise, value from the first source is used and values from
-            other sources are discarded.
+            Otherwise, the first source that explicitly supplies the option
+            determines its value, and values from later sources are discarded.
         */
         virtual bool is_composing() const = 0;
 
@@ -260,8 +260,15 @@ namespace boost { namespace program_options {
             return this;
         }
 
-        /** Specifies that the value is composing. See the 'is_composing' 
-            method for explanation. 
+        /** Specifies that values from different sources should be combined.
+            This allows successive calls to 'store', using the same
+            'variables_map', to contribute values for this option. Without
+            this flag, the first source that explicitly supplies the option
+            determines its value.
+
+            A vector-valued option collects repeated occurrences within one
+            source even without this flag. The value type's validator
+            determines how values are combined.
         */
         typed_value* composing()
         {
